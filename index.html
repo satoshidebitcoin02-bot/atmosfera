@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atmosfera – Slides Instagram</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0c0c18;
+    --bg2: #101020;
+    --purple: #a855f7;
+    --purple-light: #c084fc;
+    --pink: #ec4899;
+    --orange: #f97316;
+    --cyan: #22d3ee;
+    --white: #f8fafc;
+    --gray: #94a3b8;
+    --gray2: #cbd5e1;
+    --green: #22c55e;
+    --red: #ef4444;
+  }
+
+  body {
+    background: #111;
+    font-family: 'Satoshi', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .ui-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #000;
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    z-index: 100;
+    font-family: 'Satoshi', sans-serif;
+  }
+  .ui-bar h1 { color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .05em; }
+  .ui-bar span { color: #666; font-size: 12px; }
+
+  .slides-container {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  /* Each slide: 4:5 ratio, fixed width */
+  .slide {
+    width: 540px;
+    height: 675px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ─── SHARED ELEMENTS ─── */
+  .slide-num {
+    position: absolute;
+    top: 32px; left: 36px;
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray);
+    letter-spacing: .12em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .slide-num::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gray);
+    opacity: .5;
+  }
+
+  .logo {
+    position: absolute;
+    top: 24px; right: 32px;
+    width: 36px;
+    height: 36px;
+  }
+  .logo img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* ─── SLIDE 1 ─── */
+  #s1 { background: radial-gradient(ellipse 90% 80% at 85% 90%, #3d1f00 0%, #1a0830 40%, var(--bg) 70%); }
+  #s1 .bg-triangle {
+    position: absolute;
+    right: -30px; bottom: -60px;
+    width: 320px; height: 360px;
+  }
+  #s1 .content {
+    position: absolute;
+    top: 80px; left: 36px;
+    right: 200px;
+  }
+  #s1 h1 {
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  #s1 h1 em { color: var(--purple); font-style: normal; }
+  #s1 .body {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 220px;
+  }
+  #s1 .swipe {
+    position: absolute;
+    bottom: 36px; left: 36px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gray);
+    font-size: 12px;
+    letter-spacing: .05em;
+  }
+  #s1 .swipe-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid #444;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--white);
+  }
+
+  /* ─── SLIDE 2 ─── */
+  #s2 { background: radial-gradient(ellipse 70% 70% at 75% 65%, #280d50 0%, #150830 40%, var(--bg) 75%); }
+  #s2 .content {
+    position: absolute;
+    top: 80px; left: 36px;
+    right: 36px;
+  }
+  #s2 h1 {
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 28px;
+    max-width: 320px;
+  }
+  #s2 h1 em { color: var(--pink); font-style: normal; }
+  #s2 .divider {
+    width: 36px; height: 3px;
+    background: var(--pink);
+    margin-bottom: 24px;
+    border-radius: 2px;
+  }
+  #s2 .body {
+    font-size: 16px;
+    color: var(--gray2);
+    line-height: 1.8;
+    max-width: 240px;
+  }
+  #s2 .laptop-wrap {
+    position: absolute;
+    bottom: -10px; right: -20px;
+    width: 320px;
+  }
+  #s2 .laptop-bg {
+    position: absolute;
+    right: 20px; bottom: 60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #4c1d95 0%, transparent 70%);
+    filter: blur(30px);
+    opacity: .6;
+  }
+  #s2 .laptop {
+    position: relative;
+    width: 100%;
+  }
+  #s2 .laptop-screen {
+    background: #1e1b4b;
+    border-radius: 10px 10px 0 0;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    border: 1px solid #312e81;
+  }
+  #s2 .laptop-screen em { color: var(--orange); font-style: normal; }
+  #s2 .laptop-base {
+    background: #2d2b3d;
+    height: 14px;
+    border-radius: 0 0 6px 6px;
+    border: 1px solid #312e81;
+    border-top: none;
+  }
+  #s2 .laptop-stand {
+    width: 60px; height: 8px;
+    background: #1e1b4b;
+    margin: 0 auto;
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* ─── SLIDE 3 ─── */
+  #s3 { background: radial-gradient(ellipse 80% 80% at 80% 50%, #1a0d35 0%, #0e0a20 50%, var(--bg) 80%); }
+  #s3 .circles {
+    position: absolute;
+    right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 340px; height: 340px;
+  }
+  #s3 .content {
+    position: absolute;
+    top: 80px; left: 36px;
+    right: 36px;
+  }
+  #s3 h1 {
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 40px;
+  }
+  #s3 h1 em { color: var(--purple); font-style: normal; }
+  #s3 .list { display: flex; flex-direction: column; gap: 20px; }
+  #s3 .list-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  #s3 .list-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(168,85,247,.12);
+    border: 1px solid rgba(168,85,247,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  #s3 .list-text {
+    font-size: 17px;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* ─── SLIDE 4 ─── */
+  #s4 { background: radial-gradient(ellipse 65% 65% at 85% 25%, #2e1200 0%, #1a0820 40%, var(--bg) 70%); }
+  #s4 .content {
+    position: absolute;
+    top: 76px; left: 36px;
+    width: 260px;
+  }
+  #s4 h1 {
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 14px;
+  }
+  #s4 h1 em { color: var(--orange); font-style: normal; }
+  #s4 .sub {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+  #s4 .problem-list { display: flex; flex-direction: column; gap: 16px; }
+  #s4 .problem-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px;
+    color: var(--gray2);
+    font-weight: 500;
+  }
+  #s4 .x-icon {
+    width: 26px; height: 26px;
+    background: rgba(239,68,68,.15);
+    border: 1px solid rgba(239,68,68,.35);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    color: var(--red);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  #s4 .phone-wrap {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-30%);
+    width: 175px;
+  }
+  #s4 .phone {
+    background: #1a1a2e;
+    border-radius: 22px;
+    border: 2px solid #2d2b4e;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  #s4 .phone-notch {
+    height: 18px;
+    background: #0d0d1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #s4 .phone-notch-inner {
+    width: 50px; height: 10px;
+    background: #111;
+    border-radius: 6px;
+  }
+  #s4 .phone-body {
+    padding: 12px;
+    background: #12121f;
+  }
+  #s4 .phone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #222;
+  }
+  #s4 .phone-logo { width: 16px; height: 16px; }
+  #s4 .phone-nav { display: flex; gap: 4px; }
+  #s4 .phone-nav span { width: 4px; height: 4px; background: #333; border-radius: 50%; }
+  #s4 .phone-hero {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a0a2e 100%);
+    border-radius: 8px;
+    padding: 14px 10px;
+    margin-bottom: 8px;
+  }
+  #s4 .phone-tagline {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  #s4 .phone-tagline em { color: var(--orange); font-style: normal; }
+  #s4 .phone-btn {
+    background: var(--orange);
+    color: #000;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    letter-spacing: .03em;
+  }
+  #s4 .phone-about {
+    padding: 8px;
+    background: #0d0d1a;
+    border-radius: 6px;
+  }
+  #s4 .phone-about-title { font-size: 9px; font-weight: 700; color: var(--gray); margin-bottom: 4px; }
+  #s4 .phone-about-body { font-size: 8px; color: #666; line-height: 1.5; }
+
+  /* ─── SLIDE 5 ─── */
+  #s5 { background: radial-gradient(ellipse 70% 70% at 15% 40%, #082035 0%, #0c1030 50%, var(--bg) 75%); }
+  #s5 .dots-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(34,211,238,.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  #s5 .content {
+    position: absolute;
+    top: 80px; left: 36px;
+    right: 36px;
+  }
+  #s5 h1 {
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 28px;
+    max-width: 280px;
+  }
+  #s5 h1 em { color: var(--cyan); font-style: normal; }
+  #s5 .question {
+    margin-bottom: 28px;
+  }
+  #s5 .q-label {
+    font-size: 13px;
+    color: var(--cyan);
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+  #s5 .q-text {
+    font-size: 16px;
+    color: var(--gray2);
+    line-height: 1.7;
+    max-width: 220px;
+  }
+  #s5 .search-mock {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.3);
+  }
+  #s5 .search-icon { font-size: 16px; color: #666; }
+  #s5 .search-text { font-size: 14px; color: #333; flex: 1; }
+  #s5 .search-x { font-size: 16px; color: #999; }
+  #s5 .result-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.3);
+  }
+  #s5 .result-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a73e8;
+    margin-bottom: 2px;
+  }
+  #s5 .result-url {
+    font-size: 11px;
+    color: #5f6368;
+    margin-bottom: 6px;
+  }
+  #s5 .result-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #333;
+  }
+  #s5 .stars { color: #f59e0b; font-size: 12px; }
+  #s5 .result-desc { font-size: 12px; color: #5f6368; line-height: 1.5; }
+
+  /* ─── SLIDE 6 ─── */
+  #s6 { background: radial-gradient(ellipse 70% 75% at 65% 40%, #072e25 0%, #081820 50%, var(--bg) 75%); }
+  #s6 .content {
+    position: absolute;
+    top: 80px; left: 36px;
+    width: 240px;
+  }
+  #s6 h1 {
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 32px;
+  }
+  #s6 h1 em { color: var(--cyan); font-style: normal; }
+  #s6 .check-list { display: flex; flex-direction: column; gap: 16px; }
+  #s6 .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--gray2);
+    line-height: 1.4;
+  }
+  #s6 .check-icon {
+    width: 22px; height: 22px;
+    background: rgba(34,197,94,.15);
+    border: 1px solid rgba(34,197,94,.3);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--green);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+  #s6 .desktop-wrap {
+    position: absolute;
+    right: -20px; bottom: 20px;
+    width: 300px;
+  }
+  #s6 .desktop-glow {
+    position: absolute;
+    right: 40px; bottom: 100px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0d9488 0%, transparent 70%);
+    filter: blur(40px);
+    opacity: .4;
+  }
+  #s6 .monitor {
+    position: relative;
+  }
+  #s6 .screen {
+    background: #0f1923;
+    border-radius: 8px 8px 0 0;
+    padding: 12px;
+    border: 2px solid #1e293b;
+  }
+  #s6 .screen-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  #s6 .dot { width: 6px; height: 6px; border-radius: 50%; }
+  #s6 .screen-nav {
+    background: #1e293b;
+    border-radius: 4px;
+    height: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+  }
+  #s6 .nav-item { width: 28px; height: 4px; background: #334155; border-radius: 2px; }
+  #s6 .screen-hero {
+    background: linear-gradient(135deg, #0f2a2a 0%, #0d1b2a 100%);
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 6px;
+  }
+  #s6 .screen-tagline {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  #s6 .screen-tagline em { color: var(--cyan); font-style: normal; }
+  #s6 .screen-btn {
+    background: var(--cyan);
+    color: #000;
+    font-size: 6px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  #s6 .screen-stats {
+    display: flex;
+    gap: 6px;
+  }
+  #s6 .stat {
+    font-size: 7px;
+    color: var(--gray);
+    text-align: center;
+  }
+  #s6 .stat strong { display: block; color: var(--white); font-size: 9px; }
+  #s6 .monitor-base {
+    background: #1e293b;
+    height: 10px;
+    border-radius: 0 0 4px 4px;
+    border: 2px solid #1e293b;
+    border-top: none;
+  }
+  #s6 .monitor-stand {
+    width: 50px; height: 6px;
+    background: #1e293b;
+    margin: 0 auto;
+    border-radius: 0 0 3px 3px;
+  }
+
+  /* ─── SLIDE 7 ─── */
+  #s7 { background: radial-gradient(ellipse 80% 80% at 25% 35%, #280d50 0%, #180830 40%, var(--bg) 70%); }
+  #s7 .triangle-deco {
+    position: absolute;
+    right: -40px; bottom: -40px;
+    width: 360px; height: 400px;
+  }
+  #s7 .content {
+    position: absolute;
+    top: 80px; left: 36px;
+    right: 240px;
+  }
+  #s7 h1 {
+    font-family: 'ClashDisplay', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  #s7 h1 em { color: var(--purple); font-style: normal; }
+  #s7 .divider {
+    width: 36px; height: 3px;
+    background: var(--purple);
+    margin-bottom: 32px;
+    border-radius: 2px;
+  }
+  #s7 .cta-btn {
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+    color: #fff;
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    box-shadow: 0 8px 32px rgba(168,85,247,.4);
+  }
+  #s7 .cta-icon {
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* ─── DECORATIVE SVGs ─── */
+  .gradient-triangle {
+    overflow: visible;
+  }
+</style>
+</head>
+<body>
+
+<div class="ui-bar">
+  <h1>ATMOSFERA · Slides Instagram 4:5</h1>
+  <span>7 slides · 1080×1350px equivalente · Screenshot cada slide</span>
+</div>
+
+<div class="slides-container">
+
+  <!-- ══════════════ SLIDE 1 ══════════════ -->
+  <div class="slide" id="s1">
+    <div class="bg-triangle">
+      <svg viewBox="0 0 320 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="gradient-triangle">
+        <defs>
+          <linearGradient id="tri1a" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f97316" stop-opacity=".9"/>
+            <stop offset="50%" stop-color="#a855f7" stop-opacity=".7"/>
+            <stop offset="100%" stop-color="#ec4899" stop-opacity=".3"/>
+          </linearGradient>
+          <filter id="glow1">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Outer glow triangle -->
+        <polygon points="160,20 320,360 0,360" fill="url(#tri1a)" opacity=".15" filter="url(#glow1)"/>
+        <!-- Inner bright triangle -->
+        <polygon points="160,40 300,340 20,340" fill="none" stroke="url(#tri1a)" stroke-width="2" opacity=".6"/>
+        <!-- Core bright A shape -->
+        <path d="M160,60 L290,330 L220,330 L160,200 L100,330 L30,330 Z" fill="url(#tri1a)" opacity=".5"/>
+        <line x1="100" y1="260" x2="220" y2="260" stroke="url(#tri1a)" stroke-width="3" opacity=".8"/>
+      </svg>
+    </div>
+    <span class="slide-num">01</span>
+    <div class="logo"><img src="data:image/png;base64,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" alt="A"/></div>
+    <div class="content">
+      <h1>Seu site<br>pode estar<br><em>afastando</em><br><em>clientes.</em></h1>
+      <p class="body">A maioria das empresas perde vendas por causa de um site fraco ou amador.</p>
+    </div>
+    <div class="swipe">
+      <div class="swipe-icon">→</div>
+      arraste para o lado
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 2 ══════════════ -->
+  <div class="slide" id="s2">
+    <div class="laptop-bg"></div>
+    <span class="slide-num">02</span>
+    <div class="logo"><img src="data:image/png;base64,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" alt="A"/></div>
+    <div class="content">
+      <h1>Hoje, seu<br>site é sua<br>primeira<br><em>impressão.</em></h1>
+      <div class="divider"></div>
+      <p class="body">Se ele parece antigo, lento ou confuso, o cliente simplesmente vai para o próximo.</p>
+    </div>
+    <div class="laptop-wrap">
+      <div class="laptop">
+        <div class="laptop-screen">
+          <div style="display:flex;gap:4px;margin-bottom:8px">
+            <div style="width:6px;height:6px;border-radius:50%;background:#ef4444"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#f59e0b"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#22c55e"></div>
+          </div>
+          <div style="background:#12122a;border-radius:6px;padding:12px;height:110px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:12px;font-weight:800;color:#f8fafc;line-height:1.4;margin-bottom:8px">Design estratégico<br>que gera <em style="color:#f97316;font-style:normal">resultados</em></div>
+            <div style="background:#f97316;color:#000;font-size:8px;font-weight:700;padding:4px 8px;border-radius:4px;display:inline-block;width:fit-content">FALE COM ESPECIALISTA</div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+        <div class="laptop-stand"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 3 ══════════════ -->
+  <div class="slide" id="s3">
+    <div class="circles">
+      <svg viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="170" cy="170" r="160" stroke="rgba(168,85,247,0.12)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="130" stroke="rgba(168,85,247,0.15)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="100" stroke="rgba(168,85,247,0.18)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="70" stroke="rgba(168,85,247,0.22)" stroke-width="1.5"/>
+        <circle cx="170" cy="170" r="40" stroke="rgba(168,85,247,0.3)" stroke-width="2"/>
+        <circle cx="170" cy="170" r="15" fill="rgba(168,85,247,0.2)"/>
+        <radialGradient id="cg3" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+        </radialGradient>
+        <circle cx="170" cy="170" r="160" fill="url(#cg3)"/>
+      </svg>
+    </div>
+    <span class="slide-num">03</span>
+    <div class="logo"><img src="data:image/png;base64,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" alt="A"/></div>
+    <div class="content">
+      <h1>Um site<br>profissional<br><em>gera:</em></h1>
+      <div class="list">
+        <div class="list-item">
+          <div class="list-icon">🛡️</div>
+          <span class="list-text">Mais autoridade</span>
+        </div>
+        <div class="list-item">
+          <div class="list-icon">🤝</div>
+          <span class="list-text">Mais confiança</span>
+        </div>
+        <div class="list-item">
+          <div class="list-icon">📊</div>
+          <span class="list-text">Mais contatos</span>
+        </div>
+        <div class="list-item">
+          <div class="list-icon">🛒</div>
+          <span class="list-text">Mais vendas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 4 ══════════════ -->
+  <div class="slide" id="s4">
+    <span class="slide-num">04</span>
+    <div class="logo"><img src="data:image/png;base64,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" alt="A"/></div>
+    <div class="content">
+      <h1>O <em>problema:</em></h1>
+      <p class="sub">Muitas empresas ainda usam sites:</p>
+      <div class="problem-list">
+        <div class="problem-item"><div class="x-icon">✕</div>desatualizados</div>
+        <div class="problem-item"><div class="x-icon">✕</div>lentos</div>
+        <div class="problem-item"><div class="x-icon">✕</div>sem estratégia</div>
+        <div class="problem-item"><div class="x-icon">✕</div>que não funcionam no celular</div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-notch"><div class="phone-notch-inner"></div></div>
+        <div class="phone-body">
+          <div class="phone-header">
+            <svg class="phone-logo" viewBox="0 0 40 40" fill="none">
+              <path d="M20 4 L38 36 L28 36 L20 20 L12 36 L2 36 Z" fill="#f8fafc" opacity=".9"/>
+              <line x1="12" y1="28" x2="28" y2="28" stroke="#f8fafc" stroke-width="3"/>
+            </svg>
+            <div class="phone-nav"><span></span><span></span><span></span></div>
+          </div>
+          <div class="phone-hero">
+            <div class="phone-tagline">Seu negócio<br>merece <em>mais</em><br>do que isso.</div>
+            <div class="phone-btn">FALE COM ESPECIALISTA</div>
+          </div>
+          <div class="phone-about">
+            <div class="phone-about-title">Sobre nós</div>
+            <div class="phone-about-body">Criamos sites estratégicos para empresas que querem crescer de verdade.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 5 ══════════════ -->
+  <div class="slide" id="s5">
+    <div class="dots-bg"></div>
+    <span class="slide-num">05</span>
+    <div class="logo"><img src="data:image/png;base64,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" alt="A"/></div>
+    <div class="content">
+      <h1>Seu cliente<br><em>pesquisa</em> você<br>antes de comprar.</h1>
+      <div class="question">
+        <div class="q-label">E a pergunta é:</div>
+        <div class="q-text">o que ele encontra quando entra no seu site?</div>
+      </div>
+      <div class="search-mock">
+        <span class="search-icon">🔍</span>
+        <span class="search-text">sua empresa</span>
+        <span class="search-x">✕</span>
+      </div>
+      <div class="result-card">
+        <div class="result-name">Sua Empresa</div>
+        <div class="result-url">www.suaempresa.com.br</div>
+        <div class="result-stars">
+          <span class="stars">★★★★☆</span>
+          <span style="color:#5f6368;font-size:11px">4,2 (87 avaliações)</span>
+        </div>
+        <div class="result-desc">Soluções que transformam negócios e impulsionam resultados.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 6 ══════════════ -->
+  <div class="slide" id="s6">
+    <div class="desktop-glow"></div>
+    <span class="slide-num">06</span>
+    <div class="logo"><img src="data:image/png;base64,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" alt="A"/></div>
+    <div class="content">
+      <h1>Na Atmosfera,<br><em>criamos sites</em> que:</h1>
+      <div class="check-list">
+        <div class="check-item"><div class="check-icon">✓</div>valorizam sua empresa</div>
+        <div class="check-item"><div class="check-icon">✓</div>passam profissionalismo</div>
+        <div class="check-item"><div class="check-icon">✓</div>funcionam em qualquer tela</div>
+        <div class="check-item"><div class="check-icon">✓</div>ajudam você a vender mais</div>
+      </div>
+    </div>
+    <div class="desktop-wrap">
+      <div class="monitor">
+        <div class="screen">
+          <div class="screen-bar">
+            <div class="dot" style="background:#ef4444"></div>
+            <div class="dot" style="background:#f59e0b"></div>
+            <div class="dot" style="background:#22c55e"></div>
+          </div>
+          <div class="screen-nav">
+            <div class="nav-item"></div>
+            <div class="nav-item"></div>
+            <div class="nav-item"></div>
+            <div class="nav-item"></div>
+          </div>
+          <div class="screen-hero">
+            <div class="screen-tagline">Estratégia, design<br>e tecnologia para<br><em>resultados reais.</em></div>
+            <div class="screen-btn">FALE COM ESPECIALISTA</div>
+            <div class="screen-stats">
+              <div class="stat"><strong>+150</strong>Projetos</div>
+              <div class="stat"><strong>+98%</strong>Satisfação</div>
+              <div class="stat"><strong>+10 anos</strong>Experiência</div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor-base"></div>
+        <div class="monitor-stand"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 7 ══════════════ -->
+  <div class="slide" id="s7">
+    <div class="triangle-deco">
+      <svg viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tri7" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a855f7"/>
+            <stop offset="40%" stop-color="#ec4899"/>
+            <stop offset="100%" stop-color="#f97316"/>
+          </linearGradient>
+          <filter id="glow7">
+            <feGaussianBlur stdDeviation="10" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <polygon points="180,10 360,390 0,390" fill="url(#tri7)" opacity=".25" filter="url(#glow7)"/>
+        <polygon points="180,30 340,370 20,370" fill="none" stroke="url(#tri7)" stroke-width="1.5" opacity=".5"/>
+        <path d="M180,50 L320,360 L240,360 L180,220 L120,360 L40,360 Z" fill="url(#tri7)" opacity=".6"/>
+        <line x1="120" y1="290" x2="240" y2="290" stroke="url(#tri7)" stroke-width="4" opacity=".9"/>
+      </svg>
+    </div>
+    <span class="slide-num">07</span>
+    <div class="logo"><img src="data:image/png;base64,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" alt="A"/></div>
+    <div class="content">
+      <h1>Sua empresa<br>merece uma<br><em>presença digital</em><br><em>profissional.</em></h1>
+      <div class="divider"></div>
+      <div class="cta-btn">
+        <div class="cta-icon">→</div>
+        Solicite seu site
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
